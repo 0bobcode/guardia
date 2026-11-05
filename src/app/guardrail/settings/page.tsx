@@ -3,21 +3,50 @@ import { requireRole } from "@/lib/requireSession";
 import { prisma } from "@/lib/db";
 import { PROVIDERS, providerConnected, providerLabel } from "@/lib/aiProviders";
 import { Toast } from "@/components/Toast";
+import { LiveBadge } from "@/components/LiveBadge";
+import { SecuritySettingsCard } from "@/components/SecuritySettingsCard";
 import { nextPublishedVersion } from "@/lib/osVersion";
-import { publishOsUpdateAction } from "./actions";
+import { listCredentials } from "@/lib/webauthn";
+import {
+  publishOsUpdateAction,
+  changePasswordAction,
+  startPasskeyRegistrationAction,
+  verifyPasskeyRegistrationAction,
+  removePasskeyAction,
+} from "./actions";
 
-export default async function SettingsPage() {
+const ERRORS: Record<string, string> = {
+  pwmismatch: "New password and confirmation don't match.",
+  pwsso: "This account signs in through SSO — there's no password to change.",
+  pwwrong: "Current password is incorrect.",
+  pwshort: "New password must be at least 8 characters.",
+};
+
+export default async function SettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
   const session = await requireRole("DISTRICT_ADMIN");
   const districtId = session!.user.districtId!;
+  const params = await searchParams;
   const district = await prisma.district.findUnique({
     where: { id: districtId },
     include: { apps: { where: { name: { not: "Policy Tester" } } } },
   });
+  const currentUser = await prisma.user.findUnique({ where: { id: session!.user.id }, select: { passwordHash: true } });
+  const passkeys = await listCredentials(session!.user.id);
 
   return (
     <div className="p-8 max-w-3xl">
       <h1 className="text-xl font-semibold text-app-text mb-1">Settings</h1>
       <p className="text-sm text-app-muted mb-6">Organization and integration details.</p>
+
+      {params.error && (
+        <div className="mb-6 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-md px-3 py-2">
+          {ERRORS[params.error] ?? "Something went wrong."}
+        </div>
+      )}
 
       <div className="app-card rounded-xl p-5 mb-6">
         <h2 className="text-sm font-semibold text-app-text mb-3">Organization</h2>
@@ -40,6 +69,15 @@ export default async function SettingsPage() {
           </div>
         </div>
       </div>
+
+      <SecuritySettingsCard
+        hasPassword={Boolean(currentUser?.passwordHash)}
+        credentials={passkeys}
+        changePasswordAction={changePasswordAction}
+        startPasskeyRegistrationAction={startPasskeyRegistrationAction}
+        verifyPasskeyRegistrationAction={verifyPasskeyRegistrationAction}
+        removePasskeyAction={removePasskeyAction}
+      />
 
       <div className="app-card rounded-xl p-5 mb-6">
         <h2 className="text-sm font-semibold text-app-text mb-1">Software Releases</h2>
@@ -83,14 +121,11 @@ export default async function SettingsPage() {
                   <span className="text-app-text font-medium">{p.label}</span>
                   <span className="text-app-faint text-xs block font-mono">{p.envVar}</span>
                 </div>
-                <span
-                  className={`text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1.5 ${
-                    connected ? "text-emerald-400 bg-emerald-500/10" : "text-app-faint bg-white/5"
-                  }`}
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${connected ? "bg-emerald-400" : "bg-app-faint"}`} />
-                  {connected ? "Connected" : "Not configured"}
-                </span>
+                <LiveBadge
+                  label={connected ? "Connected" : "Not configured"}
+                  tone={connected ? "teal" : "neutral"}
+                  pulse={false}
+                />
               </div>
             );
           })}
@@ -135,6 +170,12 @@ export default async function SettingsPage() {
 
       <Suspense fallback={null}>
         <Toast paramKey="published" message="Update published" />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Toast paramKey="pwsaved" message="Password updated" />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Toast paramKey="pkremoved" message="Passkey removed" />
       </Suspense>
     </div>
   );

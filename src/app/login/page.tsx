@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { SubmitButton } from "@/components/SubmitButton";
+import { buttonVariants } from "@/components/Button";
+import { PasskeyLoginButton } from "@/components/PasskeyLoginButton";
 import { microsoftEntraEnabled } from "@/lib/auth";
 import { loginAction, loginWithMicrosoftAction } from "./actions";
 
@@ -96,13 +98,17 @@ export default async function LoginPage({
                 />
               </div>
             </div>
-            <SubmitButton
-              pendingLabel="Signing in…"
-              className="w-full rounded-md bg-app-teal text-[#04211d] text-sm font-semibold py-2.5 hover:opacity-90 active:scale-[0.99] transition-all"
-            >
+            <SubmitButton pendingLabel="Signing in…" className={`w-full ${buttonVariants("primary")}`}>
               Sign in
             </SubmitButton>
           </form>
+
+          <div className="flex items-center gap-3 mt-5">
+            <div className="h-px flex-1 bg-app-border" />
+            <span className="text-xs text-app-faint">or</span>
+            <div className="h-px flex-1 bg-app-border" />
+          </div>
+          <PasskeyLoginButton />
 
           <p className="mt-5 text-center text-sm text-app-muted">
             New here?{" "}

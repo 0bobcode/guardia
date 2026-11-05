@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Guardia Companion",
-  "version": "0.5.4",
-  "description": "Reports Gemini/ChatGPT/Claude chats, Google searches, and parent-requested screen views (with the child's consent each time) to a linked parent's dashboard.",
+  "version": "0.5.7",
+  "description": "Reports Gemini/ChatGPT/Claude chats to a linked Guardia dashboard.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -10,18 +10,14 @@
     "128": "icons/icon128.png"
   },
   "permissions": [
-    "storage",
-    "tabs",
-    "notifications",
-    "alarms"
+    "storage"
   ],
   "host_permissions": [
     "https://gemini.google.com/*",
     "https://chatgpt.com/*",
     "https://chat.openai.com/*",
     "https://claude.ai/*",
-    "https://guardia-seven.vercel.app/*",
-    "<all_urls>"
+    "https://guardia-seven.vercel.app/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -57,15 +53,6 @@
         "content.js"
       ],
       "run_at": "document_idle"
-    },
-    {
-      "matches": [
-        "https://www.google.com/search*"
-      ],
-      "js": [
-        "sites/google-search.js"
-      ],
-      "run_at": "document_start"
     }
   ],
   "action": {

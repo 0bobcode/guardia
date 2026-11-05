@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { Button } from "@/components/Button";
+import { StickyCta } from "@/components/marketing/StickyCta";
 import { GuardRailPreview } from "@/components/marketing/GuardRailPreview";
 import { InteractiveScanDemo } from "@/components/marketing/InteractiveScanDemo";
 import { Reveal } from "@/components/marketing/Reveal";
@@ -12,6 +14,7 @@ import { Faq } from "@/components/marketing/Faq";
 import { IconAlert, IconPolicies, IconReports, IconChat, IconCheck, IconClock } from "@/components/icons";
 import { CATEGORY_DEFS } from "@/lib/scanEngine";
 import { ScrollPopups } from "@/components/marketing/ScrollPopups";
+import { HowItWorksTimeline } from "@/components/marketing/HowItWorksTimeline";
 
 const FEATURES = [
   {
@@ -46,7 +49,14 @@ const FEATURES = [
   },
 ];
 
-const AUDIENCES = [
+const AUDIENCES: {
+  label: string;
+  color: string;
+  title: string;
+  body: string;
+  points: string[];
+  cta?: { label: string; href: string };
+}[] = [
   {
     label: "Districts",
     color: "#2dd4bf",
@@ -65,8 +75,9 @@ const AUDIENCES = [
     label: "Ed-tech vendors",
     color: "#f59e0b",
     title: "Ship compliance without building it.",
-    body: "Point your AI app at one REST endpoint. GuardRail scores every message before your model replies — no ML team required.",
-    points: ["One REST endpoint, any language", "Scores content before the reply is sent", "Built to integrate in under 4 hours"],
+    body: "Point your AI app at one REST endpoint. GuardRail scores every message before your model replies — then track activity, risk, and your API key from your own EduSafe dashboard.",
+    points: ["One REST endpoint, any language", "Scores content before the reply is sent", "Your own EduSafe dashboard for activity & API keys"],
+    cta: { label: "Get set up →", href: "/contact?interest=edusafe" },
   },
 ];
 
@@ -150,9 +161,10 @@ export default function Home() {
     <div className="relative text-white">
       <AnimatedWaves />
       <ScrollPopups />
+      <StickyCta />
 
       <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-6xl px-6 pt-16 sm:pt-24 pb-20 sm:pb-28 relative grid lg:grid-cols-[1fr_1.08fr] gap-12 xl:gap-16 items-center">
+        <div className="mx-auto max-w-7xl px-6 pt-16 sm:pt-24 pb-20 sm:pb-28 relative grid lg:grid-cols-[1fr_1.08fr] gap-12 xl:gap-16 items-center">
           <div>
           <div className="load-in inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200 mb-7">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-teal animate-pulse" />
@@ -172,27 +184,18 @@ export default function Home() {
             exactly what happened next — so parents are never the last to find out.
           </p>
           <div className="load-in mt-10 flex flex-wrap gap-4" style={{ animationDelay: "210ms" }}>
-            <Link
-              href="/login"
-              className="group px-5 py-3 rounded-md bg-brand-teal text-brand-navy font-semibold hover:opacity-90 hover:shadow-xl hover:shadow-brand-teal/25 hover:-translate-y-0.5 active:translate-y-0 transition-all inline-flex items-center gap-2"
-            >
+            <Button href="/login" variant="primary" className="group">
               Sign in to your dashboard
               <svg className="transition-transform group-hover:translate-x-0.5" width="14" height="14" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </Link>
-            <Link
-              href="#demo"
-              className="px-5 py-3 rounded-md border border-brand-teal/40 text-brand-teal font-semibold hover:bg-brand-teal/10 hover:border-brand-teal/60 hover:-translate-y-0.5 active:translate-y-0 transition-all"
-            >
+            </Button>
+            <Button href="#demo" variant="secondary">
               See it scan live ↓
-            </Link>
-            <Link
-              href="/products/guardrail"
-              className="px-5 py-3 rounded-md border border-white/20 text-white font-semibold hover:bg-white/5 hover:border-white/35 hover:-translate-y-0.5 active:translate-y-0 transition-all"
-            >
+            </Button>
+            <Button href="/products/guardrail" variant="ghost">
               Explore the products
-            </Link>
+            </Button>
           </div>
           </div>
 
@@ -205,7 +208,7 @@ export default function Home() {
 
       <section className="relative border-y border-white/10 bg-white/[0.02] backdrop-blur-sm overflow-hidden">
         <Particles count={5} />
-        <div className="relative mx-auto max-w-6xl px-6 pt-12 pb-6 grid sm:grid-cols-3 gap-4">
+        <div className="relative mx-auto max-w-7xl px-6 pt-12 pb-6 grid sm:grid-cols-3 gap-4">
           {[
             { node: <CountUp end={56} suffix="M+" />, label: "K-12 students in the US\u00B9", delay: 0 },
             { node: <CountUp end={15} suffix="+" />, label: "States actively legislating AI/child online safety\u00B2", delay: 80 },
@@ -219,14 +222,14 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
-        <p className="mx-auto max-w-6xl px-6 pb-6 text-[11px] text-slate-500 leading-relaxed">
+        <p className="mx-auto max-w-7xl px-6 pb-6 text-[11px] text-slate-500 leading-relaxed">
           ¹ National Center for Education Statistics, public + private K-12 enrollment. &nbsp; ² Based on
           public legislative tracking; changes as states introduce or pass bills. &nbsp; ³ A target
           for a single REST integration, not yet measured across live customers.
         </p>
       </section>
 
-      <section data-popup="ask" className="relative mx-auto max-w-6xl px-6 py-20">
+      <section data-popup="ask" className="relative mx-auto max-w-7xl px-6 py-20">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <Reveal>
             <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-3">
@@ -258,33 +261,20 @@ export default function Home() {
           }}
         />
         <Particles count={8} />
-        <div className="relative mx-auto max-w-6xl px-6 py-20">
+        <div className="relative mx-auto max-w-7xl px-6 py-20">
           <Reveal className="max-w-xl mb-12">
             <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-3">How it works</p>
             <h2 className="text-3xl font-bold text-white tracking-tight">
               From integration to audit trail, in three steps.
             </h2>
           </Reveal>
-          <div className="relative grid md:grid-cols-3 gap-6">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 120} className="relative">
-                <div className="h-full rounded-xl border border-white/10 bg-white/[0.04] p-6 transition-all hover:-translate-y-0.5 hover:border-brand-teal/30 hover:bg-white/[0.06] hover:shadow-lg hover:shadow-black/30">
-                  <div className="flex items-center gap-3">
-                    <div className="h-11 w-11 shrink-0 rounded-full bg-brand-teal/10 border border-brand-teal/30 flex items-center justify-center text-brand-teal relative z-10 bg-brand-navy">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                        {s.icon}
-                      </svg>
-                    </div>
-                    <span className="text-xs font-mono font-semibold text-brand-teal/70 tracking-wider">
-                      STEP {s.n}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-lg font-bold text-white">{s.title}</h3>
-                  <p className="mt-2 text-sm text-slate-400 leading-relaxed">{s.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          {/* The steps describe a REST call in the abstract — showing the
+              actual request/response alongside it makes "one endpoint"
+              concrete instead of just asserted, and fills what was dead
+              space next to a timeline much narrower than the section
+              around it. It's also draggable (desktop only) — see
+              HowItWorksTimeline / DraggableScanPanel for the constraints. */}
+          <HowItWorksTimeline steps={STEPS} />
         </div>
       </section>
 
@@ -298,7 +288,7 @@ export default function Home() {
           }}
         />
         <Particles count={6} />
-        <div className="relative mx-auto max-w-6xl px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+        <div className="relative mx-auto max-w-7xl px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
           <Reveal>
             <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-3">
               One score, every platform
@@ -330,7 +320,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-popup="features" className="relative mx-auto max-w-6xl px-6 py-20">
+      <section data-popup="features" className="relative mx-auto max-w-7xl px-6 py-20">
         <Reveal className="max-w-xl mb-12">
           <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-3">
             GuardRail + TrustEd
@@ -354,7 +344,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-popup="audiences" className="relative mx-auto max-w-6xl px-6 py-20 overflow-hidden">
+      <section data-popup="audiences" className="relative mx-auto max-w-7xl px-6 py-20 overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0"
@@ -390,6 +380,15 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
+                {a.cta && (
+                  <Link
+                    href={a.cta.href}
+                    className="mt-4 inline-block text-xs font-semibold hover:underline"
+                    style={{ color: a.color }}
+                  >
+                    {a.cta.label}
+                  </Link>
+                )}
               </div>
             </Reveal>
           ))}
@@ -398,7 +397,7 @@ export default function Home() {
 
       <section data-popup="security" className="relative border-y border-white/10 bg-white/[0.02] backdrop-blur-sm overflow-hidden">
         <Particles count={4} />
-        <div className="relative mx-auto max-w-6xl px-6 py-14">
+        <div className="relative mx-auto max-w-7xl px-6 py-14">
           <Reveal className="max-w-xl mb-8">
             <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-3">
               Security &amp; privacy
@@ -446,7 +445,7 @@ export default function Home() {
           }}
         />
         <Particles count={7} />
-        <Reveal className="relative mx-auto max-w-6xl px-6 py-16 text-center">
+        <Reveal className="relative mx-auto max-w-7xl px-6 py-16 text-center">
           <Logo size={40} className="mx-auto mb-6" />
           <p className="text-lg text-white font-medium max-w-2xl mx-auto leading-relaxed">
             &ldquo;Every child deserves an AI experience that is safe, transparent, and worthy of
@@ -480,18 +479,12 @@ export default function Home() {
             for a solution today.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/login"
-              className="px-5 py-3 rounded-md bg-brand-teal text-brand-navy font-semibold hover:opacity-90 hover:shadow-xl hover:shadow-brand-teal/25 hover:-translate-y-0.5 active:translate-y-0 transition-all"
-            >
+            <Button href="/login" variant="primary">
               Sign in to your dashboard
-            </Link>
-            <Link
-              href="/contact"
-              className="px-5 py-3 rounded-md border border-white/20 text-white font-semibold hover:bg-white/5 hover:border-white/35 hover:-translate-y-0.5 active:translate-y-0 transition-all"
-            >
+            </Button>
+            <Button href="/contact" variant="ghost">
               Talk to us
-            </Link>
+            </Button>
           </div>
         </Reveal>
       </section>

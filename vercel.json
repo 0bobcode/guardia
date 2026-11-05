@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/cron/device-heartbeat", "schedule": "0 15 * * *" }
+  ]
+}

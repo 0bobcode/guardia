@@ -12,7 +12,7 @@ import path from "node:path";
 const SCRIPT_PATH = path.join(process.cwd(), "scripts", "ask_brief_ai.py");
 
 export type BriefAiInput = {
-  scope: "student" | "district";
+  scope: "student" | "district" | "vendor";
   subject: string;
   question: string;
   windowDays: number;

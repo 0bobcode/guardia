@@ -41,8 +41,10 @@
         android:id="@+id/pairButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:backgroundTint="#2DD4BF"
+        android:layout_marginTop="14dp"
+        android:paddingVertical="10dp"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#FB923C"
         android:text="Pair device" />
 
     <View

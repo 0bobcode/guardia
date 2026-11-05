@@ -9,9 +9,10 @@ export const metadata: Metadata = {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ sent?: string; error?: string }>;
+  searchParams: Promise<{ sent?: string; error?: string; interest?: string }>;
 }) {
   const params = await searchParams;
+  const defaultInterest = params.interest === "edusafe" ? "EduSafe (ed-tech vendor)" : "General inquiry";
 
   return (
     <section className="mx-auto max-w-5xl px-6 py-20 grid md:grid-cols-5 gap-12">
@@ -25,7 +26,7 @@ export default async function ContactPage({
         <div className="mt-8 space-y-4 text-sm">
           <div>
             <p className="text-xs text-brand-muted">Email</p>
-            <p className="text-brand-ink font-medium">hello@guardia.ai</p>
+            <p className="text-brand-ink font-medium">bob.chopra@ivyschool.ai</p>
           </div>
           <div>
             <p className="text-xs text-brand-muted">Backed by</p>
@@ -85,12 +86,13 @@ export default async function ContactPage({
               <label className="block text-xs font-medium text-brand-muted mb-1">I&apos;m interested in</label>
               <select
                 name="interest"
-                defaultValue="General inquiry"
+                defaultValue={defaultInterest}
                 className="w-full rounded-md border border-brand-border px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-teal"
               >
                 <option>General inquiry</option>
                 <option>GuardRail API</option>
                 <option>TrustEd SDK</option>
+                <option>EduSafe (ed-tech vendor)</option>
                 <option>Compliance Suite</option>
                 <option>Press</option>
               </select>

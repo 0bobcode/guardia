@@ -3,9 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
+import type { RegistrationResponseJSON } from "@simplewebauthn/types";
 import { requireActionUser } from "@/lib/requireSession";
 import { prisma } from "@/lib/db";
 import { DEFAULT_VERSION } from "@/lib/osVersion";
+import { changeUserPassword } from "@/lib/changePassword";
+import { buildRegistrationOptions, verifyAndStoreRegistration, removeCredential } from "@/lib/webauthn";
 import type { GradeBand } from "@prisma/client";
 
 const VALID_GRADE_BANDS: GradeBand[] = ["K_5", "G6_8", "G9_12"];
@@ -230,4 +233,43 @@ export async function removeAppFromChildAction(formData: FormData) {
   revalidatePath("/trusted/settings");
   revalidatePath("/trusted");
   redirect("/trusted/settings?appremoved=1");
+}
+
+export async function changePasswordAction(formData: FormData) {
+  const session = await requireActionUser("PARENT");
+
+  const currentPassword = String(formData.get("currentPassword") ?? "");
+  const newPassword = String(formData.get("newPassword") ?? "");
+  const confirmPassword = String(formData.get("confirmPassword") ?? "");
+  if (newPassword !== confirmPassword) redirect("/trusted/settings?error=pwmismatch");
+
+  const result = await changeUserPassword(session.user.id, currentPassword, newPassword);
+  if (!result.ok) redirect(`/trusted/settings?error=${result.code}`);
+
+  revalidatePath("/trusted/settings");
+  redirect("/trusted/settings?pwsaved=1");
+}
+
+export async function startPasskeyRegistrationAction() {
+  const session = await requireActionUser("PARENT");
+  return buildRegistrationOptions(session.user.id);
+}
+
+export async function verifyPasskeyRegistrationAction(args: {
+  response: RegistrationResponseJSON;
+  challengeToken: string;
+  deviceLabel: string | null;
+}) {
+  const session = await requireActionUser("PARENT");
+  const result = await verifyAndStoreRegistration(session.user.id, args.response, args.challengeToken, args.deviceLabel);
+  if (result.ok) revalidatePath("/trusted/settings");
+  return result;
+}
+
+export async function removePasskeyAction(formData: FormData) {
+  const session = await requireActionUser("PARENT");
+  const credentialId = String(formData.get("credentialId"));
+  await removeCredential(session.user.id, credentialId);
+  revalidatePath("/trusted/settings");
+  redirect("/trusted/settings?pkremoved=1");
 }

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { requireRole } from "@/lib/requireSession";
 import { prisma } from "@/lib/db";
 import { Toast } from "@/components/Toast";
+import { buttonVariants } from "@/components/Button";
 import { formatDateTime } from "@/lib/format";
 import { respondToConsentAction } from "./actions";
 
@@ -59,10 +60,7 @@ export default async function ConsentsPage() {
               <form action={respondToConsentAction}>
                 <input type="hidden" name="consentId" value={c.id} />
                 <input type="hidden" name="decision" value="APPROVED" />
-                <button
-                  type="submit"
-                  className="text-xs font-semibold px-4 py-2 rounded-md bg-app-teal text-[#04211d] hover:opacity-90 active:scale-[0.97] transition-all"
-                >
+                <button type="submit" className={buttonVariants("primary", "sm")}>
                   ✓ Approve
                 </button>
               </form>

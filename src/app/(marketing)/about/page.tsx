@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Button } from "@/components/Button";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/marketing/Reveal";
 import { Particles } from "@/components/marketing/Particles";
@@ -214,12 +214,9 @@ export default function AboutPage() {
             <p className="text-sm text-slate-300 mb-6">
               We&apos;re working with districts and ed-tech vendors on early pilots.
             </p>
-            <Link
-              href="/contact"
-              className="inline-block px-5 py-3 rounded-md bg-brand-teal text-brand-navy font-semibold hover:opacity-90 transition-opacity"
-            >
+            <Button href="/contact" variant="primary">
               Get in touch
-            </Link>
+            </Button>
           </Reveal>
         </div>
       </section>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { LiveBadge } from "@/components/LiveBadge";
 
 type Status = "REQUESTED" | "ACTIVE" | "ENDED" | "DECLINED" | "EXPIRED";
 type Info = {
@@ -71,10 +72,10 @@ export function ScreenViewer({ id, studentName, stopAction }: { id: string; stud
       {status === "ACTIVE" && (
         <div className="app-card rounded-xl overflow-hidden">
           <div className="flex items-center justify-between px-4 py-2.5 border-b border-app-border">
-            <span className="flex items-center gap-2 text-xs font-semibold text-app-text">
-              <span className="h-2 w-2 rounded-full bg-red-400 animate-pulse" />
-              Live · {name} allowed this · {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}
-            </span>
+            <LiveBadge
+              label={`Live · ${name} allowed this · ${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`}
+              tone="danger"
+            />
             <span className="text-[10px] text-app-faint">About 1 picture per second · some are saved for later</span>
           </div>
           <div className="bg-black flex items-center justify-center min-h-[240px]">

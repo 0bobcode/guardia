@@ -28,6 +28,7 @@ export function MarketingFooter() {
           <ul className="space-y-2 text-sm text-slate-400">
             <li><Link href="/products/guardrail" className="hover:text-white">GuardRail</Link></li>
             <li><Link href="/products/trusted" className="hover:text-white">TrustEd</Link></li>
+            <li><Link href="/products/edusafe" className="hover:text-white">EduSafe</Link></li>
           </ul>
         </div>
         <div>

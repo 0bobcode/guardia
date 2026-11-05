@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { TrustEdPreview } from "@/components/marketing/TrustEdPreview";
 import { Particles } from "@/components/marketing/Particles";
+import { Button } from "@/components/Button";
 
 export const metadata: Metadata = {
   title: "TrustEd — Guardia",
@@ -12,42 +12,36 @@ export default function TrustedPage() {
   return (
     <>
       <section className="bg-brand-navy text-white">
-        <div className="mx-auto max-w-4xl px-6 py-20">
+        <div className="mx-auto max-w-5xl px-6 py-24 sm:py-28">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/trusted-logo.png" alt="TrustEd" className="h-8 w-auto mb-6" />
+          <img src="/brand/trusted-logo.png" alt="TrustEd" className="h-9 w-auto mb-7" />
           <p className="text-brand-teal text-sm font-semibold tracking-wide uppercase mb-4">
             Parental Controls SDK
           </p>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight max-w-2xl">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight max-w-3xl leading-[1.1]">
             One dashboard for every AI app your child uses at school.
           </h1>
-          <p className="mt-5 text-slate-300 max-w-xl">
+          <p className="mt-6 text-lg text-slate-300 max-w-2xl leading-relaxed">
             TrustEd gives parents real-time visibility and consent controls, and gives schools and
             ed-tech vendors a drop-in SDK that makes COPPA and state compliance automatic.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/login"
-              className="px-5 py-3 rounded-md bg-brand-teal text-brand-navy font-semibold hover:opacity-90 transition-opacity"
-            >
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Button href="/login" variant="primary">
               Sign in to your dashboard
-            </Link>
-            <Link
-              href="/contact"
-              className="px-5 py-3 rounded-md border border-white/20 text-white font-semibold hover:bg-white/5 transition-colors"
-            >
+            </Button>
+            <Button href="/contact" variant="ghost">
               Talk to us
-            </Link>
+            </Button>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16 grid md:grid-cols-2 gap-10">
+      <section className="mx-auto max-w-7xl px-6 py-20 grid md:grid-cols-2 gap-14">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-4">
+          <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-5">
             For schools &amp; ed-tech vendors
           </p>
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {[
               "Drop-in SDK: embed in any LMS or app in days",
               "Automatic parental consent workflows",
@@ -55,8 +49,8 @@ export default function TrustedPage() {
               "COPPA & state compliance out-of-the-box",
               "Fully white-labeled as your product",
             ].map((f) => (
-              <li key={f} className="flex items-start gap-3 text-sm text-slate-700">
-                <svg className="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <li key={f} className="flex items-start gap-3 text-base text-slate-700">
+                <svg className="mt-1 shrink-0" width="18" height="18" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8.5l3 3 7-7" stroke="#0ea5a0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {f}
@@ -65,10 +59,10 @@ export default function TrustedPage() {
           </ul>
         </div>
         <div>
-          <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-4">
+          <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-5">
             For parents
           </p>
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {[
               "One dashboard: all ed apps, one view",
               "Consent approvals in real time",
@@ -76,8 +70,8 @@ export default function TrustedPage() {
               "Time & subject-area controls",
               "No tech skills required",
             ].map((f) => (
-              <li key={f} className="flex items-start gap-3 text-sm text-slate-700">
-                <svg className="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <li key={f} className="flex items-start gap-3 text-base text-slate-700">
+                <svg className="mt-1 shrink-0" width="18" height="18" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8.5l3 3 7-7" stroke="#0ea5a0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {f}
@@ -88,9 +82,9 @@ export default function TrustedPage() {
       </section>
 
       <section className="bg-slate-50 border-y border-brand-border">
-        <div className="mx-auto max-w-4xl px-6 py-16 text-center">
-          <h2 className="text-xl font-bold text-brand-ink mb-3">Built for non-technical districts</h2>
-          <p className="text-sm text-brand-muted max-w-lg mx-auto">
+        <div className="mx-auto max-w-3xl px-6 py-20 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold text-brand-ink mb-4">Built for non-technical districts</h2>
+          <p className="text-base text-brand-muted max-w-xl mx-auto leading-relaxed">
             No engineering team required. Ed-tech vendors embed the SDK once; parents get consent
             requests, usage summaries, and safety alerts automatically — with zero setup on their
             end.
@@ -107,10 +101,10 @@ export default function TrustedPage() {
           }}
         />
         <Particles count={7} />
-        <div className="relative mx-auto max-w-4xl px-6 py-16">
+        <div className="relative mx-auto max-w-5xl px-6 py-20">
           <p className="text-xs font-semibold tracking-wide text-brand-teal uppercase mb-3">The parent view</p>
-          <h2 className="text-2xl font-bold text-white mb-2">What a parent actually sees.</h2>
-          <p className="text-sm text-slate-400 mb-8 max-w-xl">
+          <h2 className="text-3xl font-bold text-white mb-3">What a parent actually sees.</h2>
+          <p className="text-base text-slate-400 mb-10 max-w-xl">
             Every flagged moment, across every AI app their child uses at school, in one feed.
           </p>
           <TrustEdPreview />
@@ -118,14 +112,11 @@ export default function TrustedPage() {
       </section>
 
       <section className="bg-brand-navy">
-        <div className="mx-auto max-w-4xl px-6 py-14 text-center">
-          <h2 className="text-xl font-bold text-white mb-3">See the parent experience</h2>
-          <Link
-            href="/login"
-            className="inline-block px-5 py-3 rounded-md bg-brand-teal text-brand-navy font-semibold hover:opacity-90 transition-opacity"
-          >
+        <div className="mx-auto max-w-3xl px-6 py-16 text-center">
+          <h2 className="text-2xl font-bold text-white mb-4">See the parent experience</h2>
+          <Button href="/login" variant="primary">
             Sign in to TrustEd
-          </Link>
+          </Button>
         </div>
       </section>
     </>

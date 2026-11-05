@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, tracked: false });
   }
 
-  await prisma.devicePairing.update({ where: { id: pairing.id }, data: { lastSeenAt: new Date() } });
+  await prisma.devicePairing.update({ where: { id: pairing.id }, data: { lastSeenAt: new Date(), offlineAlertSentAt: null } });
 
   const student = pairing.student;
   const app = await prisma.app.upsert({

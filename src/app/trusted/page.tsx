@@ -7,6 +7,7 @@ import { RiskBreakdownBars } from "@/components/charts/RiskBreakdownBars";
 import { weightedRiskScore, countByRiskLevel } from "@/lib/risk";
 import { AskGuardia } from "@/components/AskGuardia";
 import { Avatar } from "@/components/Avatar";
+import { Button } from "@/components/Button";
 import { askGuardiaForStudent } from "./askActions";
 
 function greeting() {
@@ -48,16 +49,16 @@ export default async function TrustedDashboard() {
   });
 
   return (
-    <div className="relative px-6 py-8">
+    <div className="relative px-6 sm:px-8 py-8 sm:py-10">
       <div
         aria-hidden="true"
-        className="absolute -top-8 left-0 right-0 h-40 pointer-events-none"
-        style={{ backgroundImage: "radial-gradient(480px 200px at 15% 0%, rgba(45, 212, 191, 0.08), transparent)" }}
+        className="absolute -top-8 left-0 right-0 h-48 pointer-events-none"
+        style={{ backgroundImage: "radial-gradient(600px 240px at 15% 0%, rgba(45, 212, 191, 0.1), transparent)" }}
       />
-      <h1 className="relative text-xl font-semibold text-app-text load-in">
+      <h1 className="relative text-3xl font-bold text-app-text tracking-tight load-in">
         {greeting()}, {session!.user.name.split(" ")[0]} 👋
       </h1>
-      <p className="relative text-sm text-app-muted mt-1 mb-8 load-in">
+      <p className="relative text-base text-app-muted mt-1.5 mb-10 load-in">
         {students.length === 1
           ? `${students[0].name}'s ${students[0].enrollments.length} school apps are monitored · Live`
           : `Watching over ${students.length} students · Live`}
@@ -98,31 +99,31 @@ export default async function TrustedDashboard() {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-6 mb-8">
               <div
-                className="app-card rounded-xl p-5 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
+                className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
                 style={{ animationDelay: "60ms" }}
               >
-                <p className="text-xs text-app-muted mb-1">Today&apos;s screen time</p>
-                <p className="text-2xl font-bold text-app-text">
+                <p className="text-sm text-app-muted mb-2">Today&apos;s screen time</p>
+                <p className="text-4xl font-bold text-app-text">
                   {h}h {m.toString().padStart(2, "0")}m
                 </p>
               </div>
               <div
-                className="app-card rounded-xl p-5 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
+                className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
                 style={{ animationDelay: "120ms" }}
               >
-                <p className="text-xs text-app-muted mb-1">Content flags</p>
-                <p className={`text-2xl font-bold ${flagsForStudent.length ? "text-amber-400" : "text-app-text"}`}>
+                <p className="text-sm text-app-muted mb-2">Content flags</p>
+                <p className={`text-4xl font-bold ${flagsForStudent.length ? "text-amber-400" : "text-app-text"}`}>
                   {flagsForStudent.length} flag{flagsForStudent.length === 1 ? "" : "s"}
                 </p>
               </div>
               <div
-                className="app-card rounded-xl p-5 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
+                className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
                 style={{ animationDelay: "180ms" }}
               >
-                <p className="text-xs text-app-muted mb-1">Pending consents</p>
-                <p className={`text-2xl font-bold ${consentsForStudent.length ? "text-app-teal" : "text-app-text"}`}>
+                <p className="text-sm text-app-muted mb-2">Pending consents</p>
+                <p className={`text-4xl font-bold ${consentsForStudent.length ? "text-app-teal" : "text-app-text"}`}>
                   {consentsForStudent.length} pending
                 </p>
               </div>
@@ -130,15 +131,15 @@ export default async function TrustedDashboard() {
 
             {flagsForStudent.length > 0 && (
               <div
-                className="app-card rounded-xl p-5 load-in mb-6 grid sm:grid-cols-[auto_1fr] gap-8 items-center"
+                className="app-card rounded-2xl p-6 sm:p-8 load-in mb-8 grid sm:grid-cols-[auto_1fr] gap-10 items-center"
                 style={{ animationDelay: "210ms" }}
               >
                 <div>
-                  <p className="text-xs text-app-muted mb-2 text-center sm:text-left">Today&apos;s Safety Score</p>
-                  <RiskGauge score={studentRiskScore} size={160} />
+                  <p className="text-sm text-app-muted mb-3 text-center sm:text-left">Today&apos;s Safety Score</p>
+                  <RiskGauge score={studentRiskScore} size={200} />
                 </div>
                 <div className="w-full">
-                  <p className="text-xs text-app-muted mb-3">Flags by risk tier, today</p>
+                  <p className="text-sm text-app-muted mb-4">Flags by risk tier, today</p>
                   <RiskBreakdownBars counts={flagCountsByTier} />
                 </div>
               </div>
@@ -184,22 +185,19 @@ export default async function TrustedDashboard() {
                 <p className="text-xs text-app-muted mt-1">
                   Requested {Math.round((Date.now() - c.createdAt.getTime()) / 60000)} min ago
                 </p>
-                <Link
-                  href="/trusted/consents"
-                  className="inline-block mt-3 text-xs font-semibold px-4 py-2 rounded-md bg-app-teal text-[#04211d] hover:opacity-90 active:scale-[0.98] transition-all"
-                >
+                <Button href="/trusted/consents" variant="primary" size="sm" className="mt-3">
                   Review request →
-                </Link>
+                </Button>
               </div>
             ))}
           </div>
         );
       })}
 
-      <div className="app-card rounded-xl p-5 load-in" style={{ animationDelay: "360ms" }}>
+      <div className="app-card rounded-2xl p-6 load-in" style={{ animationDelay: "360ms" }}>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-sm font-semibold text-app-text">Monitor AI Sessions</h2>
+            <h2 className="text-base font-semibold text-app-text">Monitor AI Sessions</h2>
             <p className="text-xs text-app-muted mt-0.5">Full conversation transcripts, scanned turn-by-turn.</p>
           </div>
           <Link href="/trusted/sessions" className="group text-xs font-medium text-app-teal hover:underline shrink-0 inline-flex items-center gap-1">

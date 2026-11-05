@@ -1,6 +1,7 @@
 import { requireRole } from "@/lib/requireSession";
 import { prisma } from "@/lib/db";
 import { HBarChart } from "@/components/charts/HBarChart";
+import { buttonVariants } from "@/components/Button";
 
 const STATE_FRAMEWORKS = [
   { state: "Ohio", statute: "H.B. 96 — AI Child Safety Framework", status: "Enforced" },
@@ -43,10 +44,7 @@ export default async function ReportsPage() {
     <div className="p-8 max-w-6xl">
       <div className="flex items-center justify-between mb-1">
         <h1 className="text-xl font-semibold text-app-text">Compliance Reports</h1>
-        <a
-          href="/api/reports/export"
-          className="text-xs font-medium px-3 py-2 rounded-md bg-app-teal text-[#04211d] hover:opacity-90"
-        >
+        <a href="/api/reports/export" className={buttonVariants("primary", "sm")}>
           Export audit log (CSV)
         </a>
       </div>

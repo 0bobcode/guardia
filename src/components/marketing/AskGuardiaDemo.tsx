@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BrowserFrame } from "./BrowserFrame";
+import { LiveBadge } from "@/components/LiveBadge";
 
 // A scripted stand-in for the real "Ask Guardia" feature (see
 // src/components/AskGuardia.tsx, live on TrustEd/GuardRail) — this runs for
@@ -120,9 +121,9 @@ export function AskGuardiaDemo() {
 
   return (
     <BrowserFrame title="guardia.ai — Ask Guardia">
-      <div className="flex items-center gap-2 mb-1">
-        <span className="h-1.5 w-1.5 rounded-full bg-app-teal inline-block" />
+      <div className="flex items-center justify-between mb-1">
         <p className="text-xs font-semibold text-white">Ask Guardia</p>
+        <LiveBadge label={`Connected · ${scene.stats.messages} signals today`} tone="teal" />
       </div>
       <p className="text-[11px] text-slate-400 mb-3">Real activity in, a plain-English brief out.</p>
 

@@ -8,6 +8,7 @@ import { ProviderBadge } from "@/components/ProviderBadge";
 import { JumpToMessage } from "@/components/JumpToMessage";
 import { RevealBubble } from "@/components/RevealBubble";
 import { MessageContent } from "@/components/MessageContent";
+import { LiveBadge } from "@/components/LiveBadge";
 import { formatDateTime, formatTime } from "@/lib/format";
 import { flagMessageAction, deleteSessionAction } from "./actions";
 
@@ -62,10 +63,7 @@ export default async function SessionDetailPage({
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-semibold text-app-text">{aiSession.app.name}</h1>
                 <ProviderBadge provider={aiSession.app.provider} appName={aiSession.app.name} />
-                <span className="flex items-center gap-1 text-[11px] text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 inline-block" />
-                  Active
-                </span>
+                <LiveBadge label="Active" tone="teal" pulse={false} />
               </div>
               <p className="text-sm text-app-muted mt-0.5">
                 {aiSession.student.name} · {aiSession.app.subject}

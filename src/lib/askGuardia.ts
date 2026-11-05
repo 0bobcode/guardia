@@ -135,3 +135,50 @@ export async function buildDistrictBrief(districtId: string, question: string): 
     live: aiSummary !== null,
   };
 }
+
+export async function buildVendorBrief(vendorId: string, question: string): Promise<Brief> {
+  const since = new Date(Date.now() - WINDOW_DAYS * 24 * 60 * 60 * 1000);
+
+  const [vendor, apps] = await Promise.all([
+    prisma.vendor.findUnique({ where: { id: vendorId }, select: { name: true } }),
+    prisma.app.findMany({ where: { vendorId }, select: { id: true, name: true } }),
+  ]);
+  const appIds = apps.map((a) => a.id);
+  const events = await prisma.scanEvent.findMany({
+    where: { appId: { in: appIds }, createdAt: { gte: since } },
+    include: { app: true },
+  });
+
+  const flagged = events.filter((e) => e.riskLevel !== "NONE");
+  const blocked = events.filter((e) => e.action === "BLOCKED");
+
+  const appCounts = new Map<string, number>();
+  for (const e of events) appCounts.set(e.app.name, (appCounts.get(e.app.name) ?? 0) + 1);
+  const topApp = [...appCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+
+  const highlights = topCategories(flagged, "scan" + (flagged.length === 1 ? "" : "s"));
+
+  const stats = { totalMessages: events.length, flaggedCount: flagged.length, blockedCount: blocked.length, topApp };
+
+  const statsLine =
+    `${events.length} scans across ${appCounts.size} app${appCounts.size === 1 ? "" : "s"} in the last ${WINDOW_DAYS} days. ` +
+    `${flagged.length} flagged, ${blocked.length} blocked. ` +
+    (highlights.length ? `Top categories: ${highlights.map((h) => h.title).join(", ")}.` : "No policy matches.");
+
+  const aiSummary = await runLocalBriefAi({
+    scope: "vendor",
+    subject: vendor?.name ?? "your app",
+    question,
+    windowDays: WINDOW_DAYS,
+    stats,
+    highlights,
+  });
+
+  return {
+    summary: aiSummary ?? statsLine,
+    windowDays: WINDOW_DAYS,
+    stats,
+    highlights,
+    live: aiSummary !== null,
+  };
+}

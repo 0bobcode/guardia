@@ -12,6 +12,12 @@ export const colors = {
   teal: '#2dd4bf',
   tealOn: '#04211d',
   tealSoft: 'rgba(45,212,191,0.12)',
+  // The warm "energy" accent for primary actions — teal stays the brand
+  // identity color (status dots/badges), orange is the CTA pop. Same split
+  // as the web app and iOS companion.
+  orange: '#fb923c',
+  orangeOn: '#ffffff',
+  orangeSoft: 'rgba(251,146,60,0.12)',
   riskHigh: '#f87171',
   riskMed: '#fbbf24',
   riskLow: '#60a5fa',

@@ -31,12 +31,12 @@ export function Button({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={kind === 'primary' ? colors.tealOn : colors.text} />
+        <ActivityIndicator color={kind === 'primary' ? colors.orangeOn : colors.text} />
       ) : (
         <Text
           style={[
             styles.label,
-            kind === 'primary' && { color: colors.tealOn },
+            kind === 'primary' && { color: colors.orangeOn },
             kind !== 'primary' && { color: colors.text },
           ]}
         >
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primary: { backgroundColor: colors.teal },
+  primary: { backgroundColor: colors.orange },
   secondary: { backgroundColor: colors.surface2 },
   outline: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
   disabled: { opacity: 0.5 },

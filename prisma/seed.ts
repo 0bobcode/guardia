@@ -16,17 +16,29 @@ async function main() {
   await prisma.dailyStat.deleteMany();
   await prisma.studentAppEnrollment.deleteMany();
   await prisma.policy.deleteMany();
+  // Added once device pairing / screen-share shipped — both reference
+  // Student and weren't part of this cleanup block originally, so a real
+  // paired device blocked re-seeding with a FK RESTRICT error.
+  await prisma.screenShareFrame.deleteMany();
+  await prisma.screenShareSession.deleteMany();
+  await prisma.devicePairing.deleteMany();
   await prisma.student.deleteMany();
   await prisma.app.deleteMany();
   await prisma.user.deleteMany();
   await prisma.district.deleteMany();
+  await prisma.vendor.deleteMany();
 
   const district = await prisma.district.create({
     data: { name: "CCF Schools" },
   });
 
+  const vendor = await prisma.vendor.create({
+    data: { name: "Tutorly AI" },
+  });
+
   const adminPasswordHash = await bcrypt.hash("guardia-demo", 10);
   const parentPasswordHash = await bcrypt.hash("guardia-demo", 10);
+  const vendorPasswordHash = await bcrypt.hash("guardia-demo", 10);
 
   const admin = await prisma.user.create({
     data: {
@@ -44,6 +56,16 @@ async function main() {
       passwordHash: parentPasswordHash,
       name: "Priya Chopra",
       role: "PARENT",
+    },
+  });
+
+  const vendorUser = await prisma.user.create({
+    data: {
+      email: "dev@tutorly.ai",
+      passwordHash: vendorPasswordHash,
+      name: "Sam Rivera",
+      role: "VENDOR",
+      vendorId: vendor.id,
     },
   });
 
@@ -99,6 +121,11 @@ async function main() {
       },
     }),
   ]);
+
+  // Tutorly AI is the app EduSafe's demo vendor account actually owns — its
+  // scan/session history below is real seeded activity, not a parallel
+  // fabricated dataset just for the vendor dashboard.
+  await prisma.app.update({ where: { id: tutorly.id }, data: { vendorId: vendor.id } });
 
   // Kids don't only use branded ed-tech tutors — they use the mainstream
   // consumer AI assistants directly too, which is exactly what TrustEd is
@@ -592,6 +619,7 @@ async function main() {
   console.log("Seed complete.");
   console.log("District admin login: admin@ccfschools.edu / guardia-demo");
   console.log("Parent login:         priya@guardia-demo.com / guardia-demo");
+  console.log("Vendor login:         dev@tutorly.ai / guardia-demo");
 }
 
 main()

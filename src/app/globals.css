@@ -9,6 +9,8 @@
   --brand-navy-soft: #0a0d18;
   --brand-teal: #0ea5a0;
   --brand-teal-soft: #e6f7f5;
+  --brand-orange: #f97316;
+  --brand-orange-soft: #fff1e6;
   --brand-ink: #0f172a;
   --brand-muted: #64748b;
   --brand-border: #e2e8f0;
@@ -27,6 +29,14 @@
   --app-teal-soft: rgba(45, 212, 191, 0.12);
   --app-teal-glow: rgba(45, 212, 191, 0.25);
 
+  /* Secondary "energy" accent — primary CTAs, eyebrow labels, live/urgent
+     emphasis — teal stays the brand identity, orange is the warm pop
+     against it, like Rolli's blue+orange duotone. */
+  --app-orange: #fb923c;
+  --app-orange-solid: #f97316;
+  --app-orange-soft: rgba(251, 146, 60, 0.12);
+  --app-orange-glow: rgba(251, 146, 60, 0.25);
+
   --app-risk-high: #f87171;
   --app-risk-high-bg: rgba(248, 113, 113, 0.12);
   --app-risk-med: #fbbf24;
@@ -44,6 +54,8 @@
   --color-brand-navy-soft: var(--brand-navy-soft);
   --color-brand-teal: var(--brand-teal);
   --color-brand-teal-soft: var(--brand-teal-soft);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-soft: var(--brand-orange-soft);
   --color-brand-ink: var(--brand-ink);
   --color-brand-muted: var(--brand-muted);
   --color-brand-border: var(--brand-border);
@@ -59,6 +71,9 @@
   --color-app-faint: var(--app-faint);
   --color-app-teal: var(--app-teal);
   --color-app-teal-soft: var(--app-teal-soft);
+  --color-app-orange: var(--app-orange);
+  --color-app-orange-solid: var(--app-orange-solid);
+  --color-app-orange-soft: var(--app-orange-soft);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);

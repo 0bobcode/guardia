@@ -10,6 +10,7 @@ datasource db {
 enum Role {
   DISTRICT_ADMIN
   PARENT
+  VENDOR
 }
 
 enum GradeBand {
@@ -55,6 +56,22 @@ model District {
   dailyStats   DailyStat[]
 }
 
+// An ed-tech vendor's own account — mirrors District's role for
+// DISTRICT_ADMIN users, but for the EduSafe (VENDOR) dashboard: a vendor
+// signs in, sees scan activity for the App(s) they own, and manages their
+// own API key.
+model Vendor {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  // Bearer token a vendor's own integration sends to GuardRail — same
+  // plain-token precedent as DevicePairing.token below, not a hashed secret.
+  apiKey    String   @unique @default(cuid())
+
+  users User[]
+  apps  App[]
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -74,10 +91,35 @@ model User {
   districtId String?
   district   District? @relation(fields: [districtId], references: [id])
 
+  // Vendor-specific
+  vendorId String?
+  vendor   Vendor? @relation(fields: [vendorId], references: [id])
+
   // Parent-specific
   children Student[] @relation("ParentToStudent")
 
+  webauthnCredentials WebAuthnCredential[]
+
   @@unique([authProvider, externalId])
+}
+
+// A registered passkey (fingerprint / Face ID / security key). A user can
+// have several — one per device/authenticator — so this is its own table,
+// unlike the single `passwordHash` on User. Verification happens entirely
+// in src/lib/webauthn.ts via @simplewebauthn/server; this table is just
+// storage for what that library needs to check future assertions.
+model WebAuthnCredential {
+  id           String    @id @default(cuid())
+  credentialId String    @unique // base64url credential ID from the authenticator
+  publicKey    Bytes
+  counter      Int       @default(0)
+  transports   String? // comma-separated, e.g. "internal,hybrid"
+  deviceLabel  String? // "Chrome on macOS", filled from User-Agent at registration time
+  createdAt    DateTime  @default(now())
+  lastUsedAt   DateTime?
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Student {
@@ -114,6 +156,10 @@ model DevicePairing {
   createdAt          DateTime  @default(now())
   pairedAt           DateTime?
   lastSeenAt         DateTime?
+  // Set the moment the daily offline check emails the parent about a stale
+  // heartbeat; cleared the next time the device proves it's alive, so a
+  // second alert can only fire for a genuinely new outage.
+  offlineAlertSentAt DateTime?
   // Set from TrustEd's Settings page; when present, the browser extension
   // must send the matching password to /api/device/unpair before it can
   // unpair itself — lets a parent gate unpairing remotely, without touching
@@ -186,6 +232,11 @@ model App {
 
   districtId String
   district   District @relation(fields: [districtId], references: [id])
+
+  // Which vendor built/owns this app, if any — null for apps a district
+  // added itself rather than one tied to an EduSafe vendor account.
+  vendorId String?
+  vendor   Vendor? @relation(fields: [vendorId], references: [id])
 
   enrollments     StudentAppEnrollment[]
   scanEvents      ScanEvent[]

@@ -4,12 +4,13 @@ import { prisma } from "@/lib/db";
 import { TrustedNav } from "@/components/TrustedNav";
 import { Avatar } from "@/components/Avatar";
 import { UrgentAlertPopup } from "@/components/UrgentAlertPopup";
+import { ROLE_HOME } from "@/lib/requireSession";
 import { logoutAction } from "../logout-action";
 
 export default async function TrustedLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
   if (!session?.user) redirect("/login");
-  if (session.user.role !== "PARENT") redirect("/guardrail");
+  if (session.user.role !== "PARENT") redirect(ROLE_HOME[session.user.role]);
 
   const students = await prisma.student.findMany({ where: { parentId: session.user.id }, select: { id: true } });
   const pendingConsents = await prisma.consentRequest.count({
@@ -20,7 +21,7 @@ export default async function TrustedLayout({ children }: { children: React.Reac
   return (
     <div className="app-shell flex-1 min-h-screen">
       <header className="border-b border-app-border bg-app-bg/80 backdrop-blur sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 md:h-16 md:py-0 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 md:h-16 md:py-0 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center justify-between gap-3 md:contents">
             <div className="flex items-center gap-2 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -47,7 +48,7 @@ export default async function TrustedLayout({ children }: { children: React.Reac
           <TrustedNav pendingConsents={pendingConsents} />
         </div>
       </header>
-      <main className="max-w-6xl mx-auto px-0">{children}</main>
+      <main className="max-w-7xl mx-auto px-0">{children}</main>
       <UrgentAlertPopup href="/trusted/sessions" linkLabel="Review sessions" />
     </div>
   );

@@ -3,20 +3,24 @@ import type { Provider } from "next-auth/providers";
 import Credentials from "next-auth/providers/credentials";
 import MicrosoftEntraID from "next-auth/providers/microsoft-entra-id";
 import bcrypt from "bcryptjs";
+import type { AuthenticationResponseJSON } from "@simplewebauthn/types";
 import { prisma } from "@/lib/db";
+import { verifyAssertion } from "@/lib/webauthn";
 
 declare module "next-auth" {
   interface User {
-    role: "DISTRICT_ADMIN" | "PARENT";
+    role: "DISTRICT_ADMIN" | "PARENT" | "VENDOR";
     districtId: string | null;
+    vendorId: string | null;
   }
   interface Session {
     user: {
       id: string;
       email: string;
       name: string;
-      role: "DISTRICT_ADMIN" | "PARENT";
+      role: "DISTRICT_ADMIN" | "PARENT" | "VENDOR";
       districtId: string | null;
+      vendorId: string | null;
     };
   }
 }
@@ -24,8 +28,9 @@ declare module "next-auth" {
 declare module "@auth/core/jwt" {
   interface JWT {
     id: string;
-    role: "DISTRICT_ADMIN" | "PARENT";
+    role: "DISTRICT_ADMIN" | "PARENT" | "VENDOR";
     districtId: string | null;
+    vendorId: string | null;
   }
 }
 
@@ -101,6 +106,44 @@ const providers: Provider[] = [
         name: user.name,
         role: user.role,
         districtId: user.districtId ?? null,
+        vendorId: user.vendorId ?? null,
+      };
+    },
+  }),
+  // A second Credentials provider, not Auth.js's built-in WebAuthn provider
+  // (that one requires a database adapter this app doesn't have — see
+  // src/lib/webauthn.ts). The actual cryptographic verification happens in
+  // verifyAssertion(); this just adapts the result into the same session
+  // shape every other provider already produces.
+  Credentials({
+    id: "webauthn",
+    name: "Passkey",
+    credentials: {
+      response: { label: "Response", type: "text" },
+      challengeToken: { label: "Challenge", type: "text" },
+    },
+    authorize: async (credentials) => {
+      const responseRaw = credentials?.response as string | undefined;
+      const challengeToken = credentials?.challengeToken as string | undefined;
+      if (!responseRaw || !challengeToken) return null;
+
+      let response: AuthenticationResponseJSON;
+      try {
+        response = JSON.parse(responseRaw);
+      } catch {
+        return null;
+      }
+
+      const user = await verifyAssertion(response, challengeToken);
+      if (!user) return null;
+
+      return {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+        districtId: user.districtId ?? null,
+        vendorId: user.vendorId ?? null,
       };
     },
   }),
@@ -131,6 +174,7 @@ if (microsoftEntraEnabled) {
           name: user.name,
           role: user.role,
           districtId: user.districtId ?? null,
+          vendorId: user.vendorId ?? null,
         };
       },
     })
@@ -147,6 +191,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.id = user.id as string;
         token.role = user.role;
         token.districtId = user.districtId;
+        token.vendorId = user.vendorId;
       }
       return token;
     },
@@ -154,6 +199,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       session.user.id = token.id;
       session.user.role = token.role;
       session.user.districtId = token.districtId;
+      session.user.vendorId = token.vendorId;
       return session;
     },
   },

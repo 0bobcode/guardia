@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { CATEGORY_DEFS } from "@/lib/scanEngine";
 import { PolicyTester } from "@/components/PolicyTester";
 import { Toast } from "@/components/Toast";
+import { buttonVariants } from "@/components/Button";
 import { updatePolicyAction, createPolicyCategoryAction, deletePolicyCategoryAction } from "./actions";
 import type { GradeBand } from "@prisma/client";
 
@@ -122,7 +123,7 @@ export default async function PoliciesPage({
                 </div>
                 <button
                   type="submit"
-                  className="text-xs font-semibold px-4 py-1.5 rounded-md bg-app-teal text-[#04211d] hover:opacity-90 active:scale-[0.97] transition-all"
+                  className={buttonVariants("primary", "sm")}
                 >
                   Save
                 </button>
@@ -190,7 +191,7 @@ export default async function PoliciesPage({
                 </button>
                 <button
                   type="submit"
-                  className="text-xs font-semibold px-4 py-1.5 rounded-md bg-app-teal text-[#04211d] hover:opacity-90 active:scale-[0.97] transition-all"
+                  className={buttonVariants("primary", "sm")}
                 >
                   Save
                 </button>
@@ -251,7 +252,7 @@ export default async function PoliciesPage({
             </div>
             <button
               type="submit"
-              className="text-xs font-semibold px-4 py-1.5 rounded-md bg-app-teal text-[#04211d] hover:opacity-90 active:scale-[0.97] transition-all"
+              className={buttonVariants("primary", "sm")}
             >
               Add category
             </button>

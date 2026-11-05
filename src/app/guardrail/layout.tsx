@@ -2,12 +2,13 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { GuardRailNav } from "@/components/GuardRailNav";
 import { UrgentAlertPopup } from "@/components/UrgentAlertPopup";
+import { ROLE_HOME } from "@/lib/requireSession";
 import { logoutAction } from "../logout-action";
 
 export default async function GuardRailLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
   if (!session?.user) redirect("/login");
-  if (session.user.role !== "DISTRICT_ADMIN") redirect("/trusted");
+  if (session.user.role !== "DISTRICT_ADMIN") redirect(ROLE_HOME[session.user.role]);
 
   return (
     <div className="app-shell flex-1 flex flex-col md:flex-row min-h-screen">

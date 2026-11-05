@@ -2,11 +2,14 @@ import { Suspense } from "react";
 import { requireRole } from "@/lib/requireSession";
 import { prisma } from "@/lib/db";
 import { Toast } from "@/components/Toast";
+import { buttonVariants } from "@/components/Button";
 import { ProviderBadge } from "@/components/ProviderBadge";
 import { OsUpdateCard } from "@/components/OsUpdateCard";
+import { SecuritySettingsCard } from "@/components/SecuritySettingsCard";
 import { compareVersions, DEFAULT_VERSION } from "@/lib/osVersion";
 import { providerLabel, providerShortLabel } from "@/lib/aiProviders";
 import { formatDateTime } from "@/lib/format";
+import { listCredentials } from "@/lib/webauthn";
 import { requestScreenShareAction } from "../screen/actions";
 import {
   updateDailyLimitAction,
@@ -18,6 +21,10 @@ import {
   removeDevicePairingAction,
   setUnpairPasswordAction,
   installOsUpdateAction,
+  changePasswordAction,
+  startPasskeyRegistrationAction,
+  verifyPasskeyRegistrationAction,
+  removePasskeyAction,
 } from "./actions";
 
 const LIMIT_OPTIONS = [0.5, 1, 1.5, 2, 3, 4, 6];
@@ -35,6 +42,10 @@ const ERRORS: Record<string, string> = {
   noapp: "Choose an app to add.",
   unpairpassword: "Unpair password must be at least 4 characters.",
   noscreendevice: "Pair a device first — screen viewing needs the child's phone linked to TrustEd.",
+  pwmismatch: "New password and confirmation don't match.",
+  pwsso: "This account signs in through SSO — there's no password to change.",
+  pwwrong: "Current password is incorrect.",
+  pwshort: "New password must be at least 8 characters.",
 };
 
 export default async function TrustedSettingsPage({
@@ -45,7 +56,8 @@ export default async function TrustedSettingsPage({
   const session = await requireRole("PARENT");
   const parentId = session!.user.id;
   const params = await searchParams;
-  const currentUser = await prisma.user.findUnique({ where: { id: parentId }, select: { osVersion: true } });
+  const currentUser = await prisma.user.findUnique({ where: { id: parentId }, select: { osVersion: true, passwordHash: true } });
+  const passkeys = await listCredentials(parentId);
   const students = await prisma.student.findMany({
     where: { parentId },
     include: {
@@ -63,6 +75,12 @@ export default async function TrustedSettingsPage({
       <h1 className="text-xl font-semibold text-app-text mb-1">Settings</h1>
       <p className="text-sm text-app-muted mb-6">Manage your account, children, and time controls.</p>
 
+      {params.error && (
+        <div className="mb-6 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-md px-3 py-2">
+          {ERRORS[params.error] ?? "Something went wrong."}
+        </div>
+      )}
+
       <div className="app-card rounded-xl p-5 mb-6">
         <h2 className="text-sm font-semibold text-app-text mb-3">Account</h2>
         <div className="grid grid-cols-2 gap-4 text-sm">
@@ -76,6 +94,15 @@ export default async function TrustedSettingsPage({
           </div>
         </div>
       </div>
+
+      <SecuritySettingsCard
+        hasPassword={Boolean(currentUser?.passwordHash)}
+        credentials={passkeys}
+        changePasswordAction={changePasswordAction}
+        startPasskeyRegistrationAction={startPasskeyRegistrationAction}
+        verifyPasskeyRegistrationAction={verifyPasskeyRegistrationAction}
+        removePasskeyAction={removePasskeyAction}
+      />
 
       <OsUpdateCard
         currentVersion={currentUser?.osVersion ?? DEFAULT_VERSION}
@@ -140,10 +167,7 @@ export default async function TrustedSettingsPage({
                           </option>
                         ))}
                       </select>
-                      <button
-                        type="submit"
-                        className="text-xs font-semibold px-3 py-1.5 rounded-md bg-app-teal text-[#04211d] hover:opacity-90 active:scale-[0.97] transition-all"
-                      >
+                      <button type="submit" className={buttonVariants("primary", "sm")}>
                         Save
                       </button>
                     </form>
@@ -298,11 +322,6 @@ export default async function TrustedSettingsPage({
         <p className="text-xs text-app-muted mb-4">
           Choose which apps to monitor for them — you can add or remove apps anytime.
         </p>
-        {params.error && (
-          <div className="mb-4 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-md px-3 py-2">
-            {ERRORS[params.error] ?? "Something went wrong."}
-          </div>
-        )}
         <form action={addChildAction} className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
@@ -375,10 +394,7 @@ export default async function TrustedSettingsPage({
             </div>
           )}
 
-          <button
-            type="submit"
-            className="text-sm font-semibold px-4 py-2 rounded-md bg-app-teal text-[#04211d] hover:opacity-90 active:scale-[0.97] transition-all"
-          >
+          <button type="submit" className={buttonVariants("primary", "sm")}>
             Add child
           </button>
         </form>
@@ -407,6 +423,12 @@ export default async function TrustedSettingsPage({
       </Suspense>
       <Suspense fallback={null}>
         <Toast paramKey="unpairpasswordcleared" message="Unpair password cleared" />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Toast paramKey="pwsaved" message="Password updated" />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Toast paramKey="pkremoved" message="Passkey removed" />
       </Suspense>
     </div>
   );

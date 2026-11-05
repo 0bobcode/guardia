@@ -47,12 +47,21 @@ export async function expireStale(studentId: string) {
   });
 }
 
-/** The paired device behind a device token, or null. */
+/** The paired device behind a device token, or null. Also counts as this
+ *  device proving it's still alive — the screen-share poll hits this every
+ *  minute regardless of what the child is doing, which is what the daily
+ *  offline check in /api/cron/device-heartbeat relies on to tell "removed
+ *  the extension" apart from "just didn't visit a tracked site today". */
 export async function pairedDevice(token: string | null | undefined) {
   if (!token) return null;
   const pairing = await prisma.devicePairing.findUnique({
     where: { token },
     include: { student: { select: { id: true, name: true, parentId: true } } },
   });
-  return pairing?.pairedAt ? pairing : null;
+  if (!pairing?.pairedAt) return null;
+  await prisma.devicePairing.update({
+    where: { id: pairing.id },
+    data: { lastSeenAt: new Date(), offlineAlertSentAt: null },
+  });
+  return pairing;
 }

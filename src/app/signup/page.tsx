@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SubmitButton } from "@/components/SubmitButton";
+import { buttonVariants } from "@/components/Button";
 import { signupAction } from "./actions";
 
 const ERRORS: Record<string, string> = {
@@ -106,7 +107,7 @@ export default async function SignupPage({
             </div>
             <SubmitButton
               pendingLabel="Creating account…"
-              className="w-full rounded-md bg-app-teal text-[#04211d] text-sm font-semibold py-2.5 hover:opacity-90 active:scale-[0.99] transition-all"
+              className={`w-full ${buttonVariants("primary")}`}
             >
               Create account
             </SubmitButton>

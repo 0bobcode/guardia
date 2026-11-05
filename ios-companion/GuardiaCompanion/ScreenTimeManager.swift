@@ -34,7 +34,7 @@ final class ScreenTimeManager: ObservableObject {
             lastError = nil
         } catch {
             authorizationStatus = authorizationCenter.authorizationStatus
-            lastError = "Screen Time authorization was denied or unavailable."
+            lastError = "Screen Time authorization failed (\(error.localizedDescription)). On a free/Personal Team build this is expected — Family Controls needs a paid Apple Developer account, even just for local testing."
         }
     }
 

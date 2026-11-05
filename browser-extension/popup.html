@@ -3,78 +3,140 @@
 <head>
 <meta charset="utf-8" />
 <style>
+  :root {
+    --bg: #090c14;
+    --surface: #10152a;
+    --surface-2: #171d33;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --faint: #64748b;
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.12);
+    --orange: #fb923c;
+    --orange-solid: #f97316;
+  }
+  * { box-sizing: border-box; }
   body {
-    width: 280px;
+    width: 300px;
     margin: 0;
-    padding: 16px;
-    background: #090c14;
-    color: #f1f5f9;
+    padding: 18px;
+    background:
+      radial-gradient(160px 90px at 15% -10%, rgba(45, 212, 191, 0.14), transparent),
+      radial-gradient(140px 80px at 100% 0%, rgba(251, 146, 60, 0.1), transparent),
+      var(--bg);
+    color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .header img {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
   h1 {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
-    margin: 0 0 4px;
+    margin: 0;
+    letter-spacing: -0.01em;
   }
   p.sub {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--muted);
+    line-height: 1.45;
     margin: 0 0 14px;
   }
   p.hint {
     font-size: 11px;
-    color: #64748b;
+    color: var(--faint);
     margin: 0 0 10px;
-    line-height: 1.4;
+    line-height: 1.45;
   }
   label {
     display: block;
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--muted);
     margin: 0 0 4px;
   }
-  .status-row {
-    display: flex;
+  .pill {
+    display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 999px;
+    padding: 4px 10px 4px 8px;
+    margin-bottom: 16px;
   }
   .dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #64748b;
+    background: var(--faint);
+    flex-shrink: 0;
   }
   .dot.on {
-    background: #2dd4bf;
+    background: var(--teal);
+    box-shadow: 0 0 0 3px var(--teal-soft);
+  }
+  #statusText {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .card {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 14px;
+    padding: 14px;
   }
   input {
     width: 100%;
     box-sizing: border-box;
-    background: #171d33;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 8px;
-    color: #f1f5f9;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
     font-size: 13px;
     padding: 10px;
     margin-bottom: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px var(--teal-soft);
   }
   input.code {
-    font-size: 16px;
-    letter-spacing: 2px;
+    font-size: 17px;
+    letter-spacing: 3px;
     text-align: center;
     text-transform: uppercase;
+    font-weight: 600;
   }
   button {
     width: 100%;
-    background: #2dd4bf;
-    color: #04211d;
+    background: linear-gradient(180deg, var(--orange), var(--orange-solid));
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
-    padding: 10px;
-    font-weight: 600;
+    border-radius: 9px;
+    padding: 10.5px;
+    font-weight: 700;
     font-size: 13px;
     cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  button:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.99);
   }
   button:disabled {
     opacity: 0.5;
@@ -82,26 +144,81 @@
   }
   button.outline {
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #f1f5f9;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
     margin-top: 8px;
+    font-weight: 600;
+  }
+  button.outline:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.04);
+    opacity: 1;
   }
   .error {
-    color: #f87171;
+    color: #fca5a5;
     font-size: 12px;
     margin: 0 0 10px;
+  }
+  .dash-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--teal);
+    text-decoration: none;
+    margin: 0 0 16px;
+  }
+  .dash-link:hover {
+    text-decoration: underline;
+  }
+  .quick-links-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 0 0 7px;
+  }
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.03);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .chip:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--teal);
   }
 </style>
 </head>
 <body>
-  <h1>Guardia Companion</h1>
-  <p class="sub" id="subtitle">Not paired — enter the code from TrustEd</p>
-  <div class="status-row">
-    <span class="dot" id="statusDot"></span>
-    <span id="statusText" style="font-size: 12px; color: #94a3b8;">Checking…</span>
+  <div class="header">
+    <img src="icons/icon32.png" alt="" />
+    <h1>Guardia Companion</h1>
   </div>
+  <div class="pill">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">Checking…</span>
+  </div>
+  <p class="sub" id="subtitle">Not paired — enter the code from TrustEd</p>
+  <a class="dash-link" href="https://guardia-seven.vercel.app" target="_blank" rel="noopener">
+    Open Guardia Dashboard →
+  </a>
 
-  <div id="pairForm">
+  <div id="pairForm" class="card">
     <input id="pairCode" class="code" placeholder="Pairing code" maxlength="8" />
     <p class="hint">
       A parent can set an unpair password for this device from TrustEd's Settings page after pairing.
@@ -110,23 +227,13 @@
     <button id="pairButton">Pair device</button>
   </div>
 
-  <div id="screenShareSection" style="display: none; margin-bottom: 14px; padding: 10px; border: 1px solid rgba(239,68,68,0.4); border-radius: 8px; background: rgba(239,68,68,0.08);">
-    <div style="display:flex; align-items:center; gap:6px; margin-bottom: 6px;">
-      <span class="dot" style="background:#ef4444;"></span>
-      <strong style="font-size:12px;">Your screen is being shared</strong>
+  <div id="unpairSection" class="card" style="display: none;">
+    <p class="quick-links-label">Quick open</p>
+    <div class="quick-links">
+      <a class="chip" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>
+      <a class="chip" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>
+      <a class="chip" href="https://claude.ai" target="_blank" rel="noopener">Claude</a>
     </div>
-    <div id="screenShareNoPasscode">
-      <button id="stopScreenShareButton" class="outline">Stop sharing</button>
-    </div>
-    <div id="screenShareNeedsPasscode" style="display:none;">
-      <label for="screenSharePasscode">Ask your parent for the Screen Time passcode to stop it now</label>
-      <input id="screenSharePasscode" type="password" placeholder="Passcode" />
-      <p class="error" id="screenShareError" style="display: none;"></p>
-      <button id="stopScreenShareButton2" class="outline">Stop sharing</button>
-    </div>
-  </div>
-
-  <div id="unpairSection" style="display: none;">
     <div id="unpairPrompt" style="display: none;">
       <label for="unpairPassword">Unpair password (if one is set)</label>
       <input id="unpairPassword" type="password" placeholder="Password" />
