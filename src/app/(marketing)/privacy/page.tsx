@@ -70,19 +70,12 @@ export default function PrivacyPage() {
               <strong>From the Guardia Companion browser extension:</strong> once a parent enters a
               pairing code in the extension, it reads the text already visible on screen — the
               student&apos;s typed message and the AI&apos;s reply — specifically on gemini.google.com,
-              chatgpt.com, chat.openai.com, and claude.ai, and sends it to the linked parent&apos;s
-              TrustEd dashboard. It also reads Google searches on google.com/search results pages: the search query (the{" "}
-              <code>q=</code> part of the web address) and a short summary of what Google showed back —
-              the text of Google&apos;s AI Overview when there is one, and the title, site name, and
-              snippet of the top few results. It does not send the addresses of result links, and does
-              not read any other Google page, the websites you open from the results, or anything else
-              in the browser. Outside of a screen view (below), it does not read any other website,
-              does not log keystrokes as they are typed, and does not take screenshots or record video;
-              it only reads a message once it has actually been sent or received, and a search once it
-              has actually been run. Before pairing, the extension does not read, store, or transmit any
-              page content or search. The extension stores only its pairing token locally in the
-              browser. Search queries are scanned against the same safety categories as AI messages
-              and are visible only to the linked parent and, for flagged items, the district.
+              chatgpt.com, chat.openai.com, claude.ai, and chat.deepseek.com, and sends it to the
+              linked parent&apos;s TrustEd dashboard. It does not read any other website, does not log
+              keystrokes as they are typed, and does not take screenshots or record video; it only
+              reads a message once it has actually been sent or received. Before pairing, the
+              extension does not read, store, or transmit any page content. The extension stores only
+              its pairing token locally in the browser.
             </li>
             <li>
               <strong>Screen views:</strong> a parent can ask, at any time, to see the student&apos;s

@@ -1,5 +1,32 @@
 import type { NextConfig } from "next";
 
+// No third-party scripts, fonts, or images are loaded (fonts are
+// self-hosted via next/font, the HTML-artifact preview in
+// MessageContent.tsx uses an empty-sandbox srcDoc iframe, not a src= URL) —
+// confirmed by grepping src/ for <script>, external font/CDN hosts, and
+// client-side fetch() calls to non-relative URLs before writing this.
+// 'unsafe-inline' on script/style is still needed for Next.js's own
+// hydration bootstrap script and Tailwind's inlined critical CSS; nothing
+// here does the nonce plumbing a stricter policy would need.
+// React's dev-mode debugging tools call eval() for stack reconstruction —
+// never in a production build (React's own runtime guarantees that), so
+// 'unsafe-eval' is scoped to dev only rather than weakening the real policy.
+const scriptSrc = `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : ""}`;
+
+const csp = [
+  "default-src 'self'",
+  scriptSrc,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -12,6 +39,7 @@ const securityHeaders = [
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
   },
+  { key: "Content-Security-Policy", value: csp },
 ];
 
 const nextConfig: NextConfig = {

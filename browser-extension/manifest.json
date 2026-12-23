@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Guardia Companion",
-  "version": "0.5.7",
-  "description": "Reports Gemini/ChatGPT/Claude chats to a linked Guardia dashboard.",
+  "version": "0.5.8",
+  "description": "Reports Gemini/ChatGPT/Claude/DeepSeek chats to a linked Guardia dashboard.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -17,6 +17,7 @@
     "https://chatgpt.com/*",
     "https://chat.openai.com/*",
     "https://claude.ai/*",
+    "https://chat.deepseek.com/*",
     "https://guardia-seven.vercel.app/*"
   ],
   "background": {
@@ -50,6 +51,16 @@
       ],
       "js": [
         "sites/claude.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chat.deepseek.com/*"
+      ],
+      "js": [
+        "sites/deepseek.js",
         "content.js"
       ],
       "run_at": "document_idle"

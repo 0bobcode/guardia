@@ -20,8 +20,11 @@ export function ProviderBadge({
   appName?: string;
   className?: string;
 }) {
-  // Not an AI model (e.g. Google Search) — there's no "via" to show.
-  if (provider === "search") return null;
+  // Not a GuardRail-integrated provider — no "via X" relationship to show
+  // (Google Search isn't an AI model; DeepSeek is tracked as its own
+  // standalone app, same as Claude/ChatGPT/Gemini, not routed through a
+  // GuardRail API-key integration).
+  if (provider === "search" || provider === "deepseek") return null;
   const label = providerShortLabel(provider);
   if (appName && appName === label) return null;
 

@@ -9,6 +9,7 @@ const ERRORS: Record<string, string> = {
   password: "Password must be at least 8 characters.",
   mismatch: "Passwords don't match.",
   exists: "An account with that email already exists.",
+  slow: "Too many attempts. Try again in a few minutes.",
 };
 
 export default async function SignupPage({

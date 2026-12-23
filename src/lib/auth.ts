@@ -82,6 +82,11 @@ async function findOrCreateFromEntraProfile(profile: {
   });
 }
 
+// A bcrypt hash of a random value nobody could ever type — used only as a
+// timing decoy (see the "credentials" provider below), never as a real
+// password.
+const DUMMY_HASH = "$2a$10$CwTycUXWue0Thq9StjUM0uJ8OGaV/qaS7/2oqM5XYQnaCfKJsgLBu";
+
 const providers: Provider[] = [
   Credentials({
     name: "credentials",
@@ -95,10 +100,14 @@ const providers: Provider[] = [
       if (!email || !password) return null;
 
       const user = await prisma.user.findUnique({ where: { email: email.toLowerCase() } });
-      if (!user || !user.passwordHash) return null; // SSO-only accounts have no password to check
-
-      const valid = await bcrypt.compare(password, user.passwordHash);
-      if (!valid) return null;
+      // Always run a bcrypt compare, even for a missing user or an
+      // SSO-only account with no local password — bcrypt is deliberately
+      // slow, so returning early here would let an attacker tell "no such
+      // account" apart from "wrong password" purely by response time.
+      // DUMMY_HASH is just any valid bcrypt hash; comparing against it
+      // always fails, it's only there to burn the same amount of time.
+      const valid = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
+      if (!user?.passwordHash || !valid) return null;
 
       return {
         id: user.id,

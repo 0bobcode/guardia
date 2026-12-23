@@ -17,6 +17,7 @@ export const KNOWN_PACKAGES: Record<string, string> = {
   "chatgpt.com": "ChatGPT",
   "chat.openai.com": "ChatGPT",
   "claude.ai": "Claude",
+  "chat.deepseek.com": "DeepSeek",
   // Google Search: the client sends the query (STUDENT) and a short summary of
   // what Google showed back (ASSISTANT) — never other pages. Not an AI app,
   // see appMetaForName.
@@ -32,6 +33,11 @@ export type AppMeta = { subject: string; provider: string };
 /** How a newly seen tracked app is described when first created. */
 export function appMetaForName(appName: string): AppMeta {
   if (appName === "Google Search") return { subject: "Web Search", provider: "search" };
+  // DeepSeek isn't one of GuardRail's own scannable providers (no API key
+  // integration, same as Gemini/ChatGPT/Claude being tracked as standalone
+  // apps here) — "deepseek" only exists so ProviderBadge knows to hide
+  // itself rather than mislabel it as Anthropic-powered.
+  if (appName === "DeepSeek") return { subject: "General AI Assistant", provider: "deepseek" };
   return {
     subject: "General AI Assistant",
     provider: appName === "Gemini" ? "google" : appName === "ChatGPT" ? "openai" : "anthropic",

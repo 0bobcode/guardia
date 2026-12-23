@@ -29,7 +29,12 @@ export default async function LoginPage({
               Password updated. Sign in with your new password.
             </div>
           )}
-          {params.error && (
+          {params.error === "slow" && (
+            <div className="mt-4 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-md px-3 py-2">
+              Too many attempts. Try again in a few minutes.
+            </div>
+          )}
+          {params.error && params.error !== "slow" && (
             <div className="mt-4 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-md px-3 py-2">
               Invalid email or password.
             </div>
