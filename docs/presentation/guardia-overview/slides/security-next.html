@@ -1,0 +1,32 @@
+<section id="security-next" class="bg-accent" data-transition="fade">
+  <p class="eyebrow">Security, Status &amp; Next Steps</p>
+  <h2 style="font-size:64px; margin-top:16px; max-width:1600px;">Built like production infrastructure, not a demo</h2>
+
+  <div style="display:flex; gap:64px; margin-top:52px;">
+    <div style="flex:1;">
+      <p class="col-head" style="color:#2dd4bf;">Security, done properly</p>
+      <div class="mini-row"><span class="dot" style="background:#2dd4bf;"></span><p>Role-scoped access control, audited across every dashboard and API route</p></div>
+      <div class="mini-row"><span class="dot" style="background:#2dd4bf;"></span><p>Encrypted in transit and at rest, with a locked-down content security policy</p></div>
+      <div class="mini-row"><span class="dot" style="background:#2dd4bf;"></span><p>Rate-limited login, signup, and device pairing against brute-force abuse</p></div>
+      <div class="mini-row"><span class="dot" style="background:#2dd4bf;"></span><p>Hardened against the OWASP Top 10, with passkey (Face ID / Touch ID) sign-in</p></div>
+    </div>
+    <div style="flex:1;">
+      <p class="col-head" style="color:#fb923c;">Where things stand today</p>
+      <div class="mini-row"><span class="dot" style="background:#fb923c;"></span><p>Live web app — GuardRail, TrustEd, and EduSafe, all in production</p></div>
+      <div class="mini-row"><span class="dot" style="background:#fb923c;"></span><p>Android companion app — Play Store submission in progress</p></div>
+      <div class="mini-row"><span class="dot" style="background:#fb923c;"></span><p>iOS companion app — in active development</p></div>
+      <div class="mini-row"><span class="dot" style="background:#fb923c;"></span><p>New AI platforms added as they emerge — most recently DeepSeek</p></div>
+    </div>
+  </div>
+
+  <div style="position:absolute; left:128px; right:128px; bottom:140px; padding-top:32px; border-top:1px solid rgba(255,255,255,0.12);">
+    <p style="font-size:34px; font-family:'Space Grotesk', Arial, sans-serif; font-weight:700;">Let's talk about piloting this in your district.</p>
+    <p class="muted" style="font-size:24px; margin-top:10px;">hello@guardia.ai &nbsp;·&nbsp; guardia.ai</p>
+  </div>
+
+  <div class="footer">
+    <span>GUARDIA</span>
+    <span class="page-no"></span>
+  </div>
+  <aside>Close by making the case that this is a real, operating product and not a prototype — that's the point of the left column. We recently went through a full security hardening pass modeled on the OWASP Top 10: every dashboard page and server action is access-controlled and has been audited for gaps, not just assumed secure; there's a real content security policy and the standard security headers; login, signup, and device pairing are all rate-limited against brute-force and credential-stuffing attempts; and we closed a subtle timing side-channel in the login flow itself. None of that is table stakes for a typical school pilot, but it matters a lot once a district's legal or IT team starts asking real questions, and we'd rather have already done it than be scrambling when asked. On the right column, be straightforward about where things actually stand: the web platform — all three dashboards — is live today and is what this whole walkthrough has been showing. The Android companion app has a paid, enrolled developer account and is in Play Store submission prep. iOS is in active development — Apple's platform is more restrictive by design, so the iOS app currently does usage-time tracking rather than full content reading, which is an Apple platform limitation, not a gap in our implementation. And the system is built to keep adding new AI platforms as kids' habits shift — DeepSeek is the most recent addition, and that process is now fairly quick for us to repeat. End on the actual ask: if there's a pilot district, parent group, or ed-tech vendor in the room ready to move on this, that's the conversation to have next.</aside>
+</section>

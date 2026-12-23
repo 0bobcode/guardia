@@ -1,0 +1,25 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-17T17:34:13Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Guardia Overview",
+  "order": ["cover", "problem", "solution", "how-it-works", "guardrail", "trusted", "edusafe", "security-next"],
+  "sections": {
+    "intro": { "description": "Introduce Guardia and who built it", "start": "cover" },
+    "problem": { "description": "Why AI child-safety compliance is now a real, urgent problem", "start": "problem" },
+    "solution": { "description": "The three-product answer and how the pipeline works end to end", "start": "solution" },
+    "deep-dive": { "description": "Walk through each product in depth", "start": "guardrail" },
+    "close": { "description": "Security posture, current status, and next steps", "start": "security-next" }
+  },
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    }
+  }
+}
