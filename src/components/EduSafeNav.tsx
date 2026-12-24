@@ -20,6 +20,7 @@ export function EduSafeNav() {
           <Link
             key={item.href}
             href={item.href}
+            data-tour={`edusafe-nav-${item.label.toLowerCase()}`}
             className={`shrink-0 px-3 py-1.5 text-sm rounded-full transition-colors ${
               active ? "text-app-text bg-white/10" : "text-app-muted hover:text-app-text hover:bg-white/5"
             }`}

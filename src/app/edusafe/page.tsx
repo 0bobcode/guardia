@@ -97,7 +97,7 @@ export default async function EduSafeDashboard() {
           : `GuardRail activity across ${apps.length} integrated apps`}
       </p>
 
-      <div className="mb-10">
+      <div className="mb-10" data-tour="edusafe-ask">
         <AskGuardia
           ask={askGuardiaForVendor}
           placeholder="Ask about your app's AI activity…"
@@ -110,14 +110,14 @@ export default async function EduSafeDashboard() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
-        <div className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong" style={{ animationDelay: "60ms" }}>
+        <div className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong" style={{ animationDelay: "60ms" }} data-tour="edusafe-scans">
           <p className="text-sm text-app-muted mb-2">Scans Today</p>
           <p className="text-4xl font-bold text-app-text tabular-nums">{scansToday.toLocaleString("en-US")}</p>
           <div className="mt-4">
             <Sparkline data={scansTrend} color="#2dd4bf" />
           </div>
         </div>
-        <div className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong" style={{ animationDelay: "120ms" }}>
+        <div className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong" style={{ animationDelay: "120ms" }} data-tour="edusafe-blocked">
           <p className="text-sm text-app-muted mb-2">Blocked Today</p>
           <p className="text-4xl font-bold text-app-text tabular-nums">{blockedToday.toLocaleString("en-US")}</p>
           <p className="text-xs mt-1.5 text-amber-400">↑ {blockedLastHour} in last hour</p>
@@ -125,7 +125,7 @@ export default async function EduSafeDashboard() {
             <Sparkline data={blockedTrend} color="#f87171" />
           </div>
         </div>
-        <div className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong" style={{ animationDelay: "180ms" }}>
+        <div className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong" style={{ animationDelay: "180ms" }} data-tour="edusafe-flagged">
           <p className="text-sm text-app-muted mb-2">Flagged Today</p>
           <p className="text-4xl font-bold text-app-text tabular-nums">{flaggedToday.toLocaleString("en-US")}</p>
           <div className="mt-4">
@@ -134,7 +134,7 @@ export default async function EduSafeDashboard() {
         </div>
       </div>
 
-      <div className="app-card rounded-2xl p-6 sm:p-8 load-in mb-10 grid sm:grid-cols-[auto_1fr] gap-10 items-center" style={{ animationDelay: "220ms" }}>
+      <div className="app-card rounded-2xl p-6 sm:p-8 load-in mb-10 grid sm:grid-cols-[auto_1fr] gap-10 items-center" style={{ animationDelay: "220ms" }} data-tour="edusafe-risk">
         <div>
           <p className="text-sm text-app-muted mb-3 text-center sm:text-left">Today&apos;s Risk Score</p>
           <RiskGauge score={riskScore} size={200} />
@@ -145,7 +145,7 @@ export default async function EduSafeDashboard() {
         </div>
       </div>
 
-      <div className="app-card rounded-2xl load-in" style={{ animationDelay: "240ms" }}>
+      <div className="app-card rounded-2xl load-in" style={{ animationDelay: "240ms" }} data-tour="edusafe-scans-table">
         <div className="flex items-center justify-between px-6 py-5 border-b border-app-border">
           <h2 className="text-base font-semibold text-app-text">Recent Scans</h2>
           <a href="/edusafe/activity" className="group text-xs font-medium text-app-teal hover:underline inline-flex items-center gap-1">

@@ -81,7 +81,7 @@ export default async function GuardRailDashboard() {
       </div>
       <p className="relative text-base text-app-muted mb-10 load-in">Compliance Monitoring</p>
 
-      <div className="mb-8">
+      <div className="mb-8" data-tour="guardrail-ask">
         <AskGuardia
           ask={askGuardiaForDistrict}
           placeholder="Ask about district-wide AI activity…"
@@ -97,6 +97,7 @@ export default async function GuardRailDashboard() {
         <div
           className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
           style={{ animationDelay: "60ms" }}
+          data-tour="guardrail-calls"
         >
           <p className="text-sm text-app-muted mb-2">API Calls Today</p>
           <p className="text-4xl font-bold text-app-text tabular-nums">
@@ -116,6 +117,7 @@ export default async function GuardRailDashboard() {
         <div
           className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
           style={{ animationDelay: "120ms" }}
+          data-tour="guardrail-blocked"
         >
           <p className="text-sm text-app-muted mb-2">Requests Blocked</p>
           <p className="text-4xl font-bold text-app-text tabular-nums">
@@ -131,6 +133,7 @@ export default async function GuardRailDashboard() {
         <div
           className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
           style={{ animationDelay: "180ms" }}
+          data-tour="guardrail-compliance"
         >
           <p className="text-sm text-app-muted mb-2">Compliance Score</p>
           <p className="text-4xl font-bold text-app-text tabular-nums">
@@ -148,6 +151,7 @@ export default async function GuardRailDashboard() {
       <div
         className="app-card rounded-2xl p-6 sm:p-8 load-in mb-10 grid sm:grid-cols-[auto_1fr] gap-10 items-center"
         style={{ animationDelay: "220ms" }}
+        data-tour="guardrail-risk"
       >
         <div>
           <p className="text-sm text-app-muted mb-3 text-center sm:text-left">Today&apos;s Risk Score</p>
@@ -159,7 +163,7 @@ export default async function GuardRailDashboard() {
         </div>
       </div>
 
-      <div className="app-card rounded-2xl load-in" style={{ animationDelay: "240ms" }}>
+      <div className="app-card rounded-2xl load-in" style={{ animationDelay: "240ms" }} data-tour="guardrail-alerts">
         <div className="flex items-center justify-between px-6 py-5 border-b border-app-border">
           <h2 className="text-base font-semibold text-app-text">Recent Alerts</h2>
           <a

@@ -4,8 +4,67 @@ import { prisma } from "@/lib/db";
 import { TrustedNav } from "@/components/TrustedNav";
 import { Avatar } from "@/components/Avatar";
 import { UrgentAlertPopup } from "@/components/UrgentAlertPopup";
+import { DashboardTour, TourButton, type TourStep } from "@/components/DashboardTour";
 import { ROLE_HOME } from "@/lib/requireSession";
 import { logoutAction } from "../logout-action";
+
+const TOUR_STEPS: TourStep[] = [
+  {
+    target: "[data-tour='trusted-ask']",
+    title: "Ask Guardia",
+    body: "Ask about your child's AI activity in plain English — like \u201cwhat has she been using AI for this week?\u201d — and get an instant answer.",
+  },
+  {
+    target: "[data-tour='trusted-screentime']",
+    title: "Today's screen time",
+    body: "Total minutes spent in AI-enabled apps today, across every device.",
+  },
+  {
+    target: "[data-tour='trusted-flags']",
+    title: "Content flags",
+    body: "Anything GuardRail flags as risky in your child's conversations shows up here — full detail lives in Sessions.",
+  },
+  {
+    target: "[data-tour='trusted-consents']",
+    title: "Pending consents",
+    body: "Some AI features need your sign-off before your child can use them. Approve or decline requests right here.",
+  },
+  {
+    target: "[data-tour='trusted-risk']",
+    title: "Today's Safety Score",
+    body: "A single number summarizing today's flags, broken down by risk tier on the right.",
+  },
+  {
+    target: "[data-tour='trusted-apps']",
+    title: "Monitored apps",
+    body: "Every school AI app your child is enrolled in, with today's usage and whether anything was flagged.",
+  },
+  {
+    target: "[data-tour='trusted-sessions']",
+    title: "Monitor AI Sessions",
+    body: "Every AI conversation is scanned turn-by-turn. Open any session to read the full transcript.",
+  },
+  {
+    target: "[data-tour='trusted-nav-sessions']",
+    title: "Sessions",
+    body: "Browse every past AI conversation, with GuardRail's scan results attached to each message.",
+  },
+  {
+    target: "[data-tour='trusted-nav-activity']",
+    title: "Activity",
+    body: "A day-by-day timeline of your child's AI usage and any flags.",
+  },
+  {
+    target: "[data-tour='trusted-nav-consents']",
+    title: "Consents",
+    body: "Review and respond to pending consent requests in one place.",
+  },
+  {
+    target: "[data-tour='trusted-nav-settings']",
+    title: "Settings",
+    body: "Manage devices, passkeys, and notification preferences.",
+  },
+];
 
 export default async function TrustedLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
@@ -31,6 +90,7 @@ export default async function TrustedLayout({ children }: { children: React.Reac
               )}
             </div>
             <div className="flex items-center gap-3 md:order-3">
+              <TourButton tourId="trusted" className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-app-muted hover:text-app-text transition-colors shrink-0" />
               <div className="text-right hidden sm:block">
                 <p className="text-xs font-medium text-app-text leading-none">{session.user.name}</p>
               </div>
@@ -50,6 +110,7 @@ export default async function TrustedLayout({ children }: { children: React.Reac
       </header>
       <main className="max-w-7xl mx-auto px-0">{children}</main>
       <UrgentAlertPopup href="/trusted/sessions" linkLabel="Review sessions" />
+      <DashboardTour tourId="trusted" steps={TOUR_STEPS} />
     </div>
   );
 }

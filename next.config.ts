@@ -52,6 +52,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  async rewrites() {
+    return [{ source: "/cs-login", destination: "/cs-login.html" }];
+  },
   async headers() {
     return [
       {

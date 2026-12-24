@@ -87,7 +87,7 @@ export default async function TrustedDashboard() {
               </div>
             )}
 
-            <div className="mt-6">
+            <div className="mt-6" data-tour="trusted-ask">
               <AskGuardia
                 ask={askGuardiaForStudent.bind(null, student.id)}
                 placeholder={`Ask about ${student.name.split(" ")[0]}'s AI activity…`}
@@ -103,6 +103,7 @@ export default async function TrustedDashboard() {
               <div
                 className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
                 style={{ animationDelay: "60ms" }}
+                data-tour="trusted-screentime"
               >
                 <p className="text-sm text-app-muted mb-2">Today&apos;s screen time</p>
                 <p className="text-4xl font-bold text-app-text">
@@ -112,6 +113,7 @@ export default async function TrustedDashboard() {
               <div
                 className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
                 style={{ animationDelay: "120ms" }}
+                data-tour="trusted-flags"
               >
                 <p className="text-sm text-app-muted mb-2">Content flags</p>
                 <p className={`text-4xl font-bold ${flagsForStudent.length ? "text-amber-400" : "text-app-text"}`}>
@@ -121,6 +123,7 @@ export default async function TrustedDashboard() {
               <div
                 className="app-card rounded-2xl p-6 load-in transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 hover:border-app-border-strong"
                 style={{ animationDelay: "180ms" }}
+                data-tour="trusted-consents"
               >
                 <p className="text-sm text-app-muted mb-2">Pending consents</p>
                 <p className={`text-4xl font-bold ${consentsForStudent.length ? "text-app-teal" : "text-app-text"}`}>
@@ -133,6 +136,7 @@ export default async function TrustedDashboard() {
               <div
                 className="app-card rounded-2xl p-6 sm:p-8 load-in mb-8 grid sm:grid-cols-[auto_1fr] gap-10 items-center"
                 style={{ animationDelay: "210ms" }}
+                data-tour="trusted-risk"
               >
                 <div>
                   <p className="text-sm text-app-muted mb-3 text-center sm:text-left">Today&apos;s Safety Score</p>
@@ -145,7 +149,7 @@ export default async function TrustedDashboard() {
               </div>
             )}
 
-            <div className="space-y-3 mb-6">
+            <div className="space-y-3 mb-6" data-tour="trusted-apps">
               {student.enrollments.map((e, i) => {
                 const hasFlag = flagsForStudent.some((f) => f.appId === e.appId);
                 return (
@@ -194,7 +198,7 @@ export default async function TrustedDashboard() {
         );
       })}
 
-      <div className="app-card rounded-2xl p-6 load-in" style={{ animationDelay: "360ms" }}>
+      <div className="app-card rounded-2xl p-6 load-in" style={{ animationDelay: "360ms" }} data-tour="trusted-sessions">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-base font-semibold text-app-text">Monitor AI Sessions</h2>
